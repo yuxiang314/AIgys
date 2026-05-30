@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全国建筑供应商查询平台 - AIgys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AIgys<span>建筑供应商查询</span></h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="active">首页</a>
+                    <a href="search.html">供应商搜索</a>
+                    <a href="about.html">关于我们</a>
+                    <a href="admin.html">后台管理</a>
+                </nav>
+                <div class="header-auth">
+                    <a href="login.html" class="btn btn-text">登录</a>
+                    <a href="register.html" class="btn btn-primary">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>全国建筑供应商查询平台</h2>
+                    <p class="hero-subtitle">汇聚全国优质建筑企业，一键查询更便捷</p>
+                    <div class="search-box hero-search">
+                        <input type="text" id="heroSearchInput" placeholder="输入企业名称、关键词搜索..." class="search-input">
+                        <button onclick="performSearch()" class="btn btn-primary btn-large">搜索</button>
+                    </div>
+                    <div class="quick-filters">
+                        <span>热门搜索：</span>
+                        <button onclick="quickSearch('建材')" class="tag">建材</button>
+                        <button onclick="quickSearch('劳务')" class="tag">劳务</button>
+                        <button onclick="quickSearch('设备租赁')" class="tag">设备租赁</button>
+                        <button onclick="quickSearch('设计')" class="tag">设计单位</button>
+                        <button onclick="quickSearch('施工')" class="tag">施工单位</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">🏢</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="companyCount">50,000+</div>
+                            <div class="stat-label">入驻企业</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">行业分类</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-info">
+                            <div class="stat-number">31</div>
+                            <div class="stat-label">省市覆盖</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <div class="stat-number">100,000+</div>
+                            <div class="stat-label">服务用户</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h3>核心功能</h3>
+                    <p>专业、高效、便捷的建筑供应商查询服务</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h4>智能搜索</h4>
+                        <p>AI智能搜索算法，支持模糊匹配和关键词搜索，快速定位目标企业</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>多维筛选</h4>
+                        <p>支持地区、行业、资质、资本等多维度筛选，精准找到合适供应商</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h4>企业详情</h4>
+                        <p>完整的企业信息展示，包括资质证书、业绩案例、信用评分等</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h4>历史记录</h4>
+                        <p>搜索历史自动保存，方便下次快速查询同一类型企业</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⭐</div>
+                        <h4>收藏管理</h4>
+                        <p>一键收藏优质企业，建立自己的供应商数据库</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h4>移动适配</h4>
+                        <p>完美适配各种设备，随时随地查询建筑供应商信息</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h3>行业分类</h3>
+                    <p>覆盖建筑行业全产业链</p>
+                </div>
+                <div class="categories-grid">
+                    <a href="search.html?category=建材" class="category-card">
+                        <div class="category-icon">🧱</div>
+                        <h4>建材供应商</h4>
+                        <p>钢材、水泥、混凝土、木材等</p>
+                    </a>
+                    <a href="search.html?category=劳务" class="category-card">
+                        <div class="category-icon">👷</div>
+                        <h4>劳务分包</h4>
+                        <p>施工队、技工、普工等</p>
+                    </a>
+                    <a href="search.html?category=设备" class="category-card">
+                        <div class="category-icon">🚜</div>
+                        <h4>设备租赁</h4>
+                        <p>塔吊、挖掘机、升降机等</p>
+                    </a>
+                    <a href="search.html?category=设计" class="category-card">
+                        <div class="category-icon">📐</div>
+                        <h4>设计单位</h4>
+                        <p>建筑设计、装修设计、景观设计等</p>
+                    </a>
+                    <a href="search.html?category=施工" class="category-card">
+                        <div class="category-icon">🏗️</div>
+                        <h4>施工单位</h4>
+                        <p>总包、专业分包、装饰装修等</p>
+                    </a>
+                    <a href="search.html?category=监理" class="category-card">
+                        <div class="category-icon">📋</div>
+                        <h4>监理咨询</h4>
+                        <p>工程监理、项目咨询、管理咨询等</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest-companies">
+            <div class="container">
+                <div class="section-header">
+                    <h3>最新入驻企业</h3>
+                    <a href="search.html" class="link-more">查看更多 &raquo;</a>
+                </div>
+                <div class="companies-grid" id="latestCompanies">
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h3>开始使用 AIgys 平台</h3>
+                    <p>注册即享无限搜索次数，查询全国建筑供应商</p>
+                    <a href="register.html" class="btn btn-primary btn-large">立即注册</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于AIgys</h4>
+                    <p>全国建筑供应商查询平台，为您提供便捷、高效的建筑企业信息查询服务。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="search.html">供应商搜索</a></li>
+                        <li><a href="login.html">用户登录</a></li>
+                        <li><a href="register.html">用户注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>帮助中心</h4>
+                    <ul>
+                        <li><a href="#">使用指南</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <ul>
+                        <li>📧 support@aigys.com</li>
+                        <li>📞 400-888-8888</li>
+                        <li>📍 北京市朝阳区科技园区</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AIgys. All rights reserved. | <a href="#">隐私政策</a> | <a href="#">服务条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLatestCompanies();
+            
+            document.getElementById('heroSearchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+
+        function performSearch() {
+            const keyword = document.getElementById('heroSearchInput').value.trim();
+            if (keyword) {
+                window.location.href = 'search.html?keyword=' + encodeURIComponent(keyword);
+            } else {
+                window.location.href = 'search.html';
+            }
+        }
+
+        function quickSearch(keyword) {
+            window.location.href = 'search.html?keyword=' + encodeURIComponent(keyword);
+        }
+
+        function loadLatestCompanies() {
+            const container = document.getElementById('latestCompanies');
+            const companies = mockCompanies.slice(0, 8);
+            
+            container.innerHTML = companies.map(company => `
+                <a href="detail.html?id=${company.id}" class="company-card">
+                    <div class="company-logo">
+                        <img src="${company.logo}" alt="${company.name}">
+                    </div>
+                    <div class="company-info">
+                        <h4>${company.name}</h4>
+                        <p class="company-category">${company.category}</p>
+                        <p class="company-location">${company.location}</p>
+                        <div class="company-badges">
+                            ${company.verified ? '<span class="badge badge-verified">已认证</span>' : ''}
+                            ${company.creditScore >= 80 ? '<span class="badge badge-credit">信用优良</span>' : ''}
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

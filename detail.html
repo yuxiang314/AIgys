@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业详情 - AIgys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AIgys<span>建筑供应商查询</span></h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">首页</a>
+                    <a href="search.html">供应商搜索</a>
+                    <a href="about.html">关于我们</a>
+                    <a href="admin.html">后台管理</a>
+                </nav>
+                <div class="header-auth" id="headerAuth">
+                    <a href="login.html" class="btn btn-text">登录</a>
+                    <a href="register.html" class="btn btn-primary">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-page">
+        <div class="container">
+            <div class="detail-header">
+                <a href="search.html" class="back-link">&larr; 返回搜索结果</a>
+            </div>
+
+            <div class="company-detail" id="companyDetail">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>正在加载企业信息...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 AIgys. All rights reserved. | <a href="#">隐私政策</a> | <a href="#">服务条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            loadCompanyDetail();
+        });
+
+        function loadCompanyDetail() {
+            const params = new URLSearchParams(window.location.search);
+            const companyId = params.get('id');
+            
+            if (!companyId) {
+                document.getElementById('companyDetail').innerHTML = '<div class="error-message">未找到企业信息</div>';
+                return;
+            }
+
+            const company = mockCompanies.find(c => c.id == companyId);
+            
+            if (!company) {
+                document.getElementById('companyDetail').innerHTML = '<div class="error-message">未找到企业信息</div>';
+                return;
+            }
+
+            document.title = company.name + ' - AIgys';
+            
+            const isFavorite = checkFavorite(companyId);
+            
+            document.getElementById('companyDetail').innerHTML = `
+                <div class="detail-main">
+                    <div class="detail-card">
+                        <div class="company-profile">
+                            <div class="profile-header">
+                                <div class="profile-logo">
+                                    <img src="${company.logo}" alt="${company.name}">
+                                </div>
+                                <div class="profile-info">
+                                    <h1>${company.name}</h1>
+                                    <div class="profile-tags">
+                                        <span class="tag tag-primary">${company.category}</span>
+                                        <span class="tag tag-secondary">${company.location}</span>
+                                        ${company.verified ? '<span class="tag tag-success">已认证</span>' : '<span class="tag tag-warning">未认证</span>'}
+                                    </div>
+                                    <div class="profile-credit">
+                                        <span class="credit-score">信用评分：${company.creditScore}</span>
+                                        <div class="credit-bar">
+                                            <div class="credit-progress" style="width: ${company.creditScore}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="profile-actions">
+                                    <button onclick="toggleFavorite('${company.id}')" class="btn ${isFavorite ? 'btn-secondary' : 'btn-outline'}">
+                                        ${isFavorite ? '★ 已收藏' : '☆ 收藏'}
+                                    </button>
+                                    <button onclick="window.print()" class="btn btn-outline">打印</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-tabs">
+                        <button class="detail-tab active" data-tab="basic">基本信息</button>
+                        <button class="detail-tab" data-tab="qualification">资质证书</button>
+                        <button class="detail-tab" data-tab="cases">业绩案例</button>
+                        <button class="detail-tab" data-tab="contact">联系方式</button>
+                    </div>
+
+                    <div class="detail-content">
+                        <div class="tab-panel active" id="basicPanel">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label>企业名称</label>
+                                    <span>${company.name}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>行业分类</label>
+                                    <span>${company.category}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>所在地区</label>
+                                    <span>${company.location}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>成立时间</label>
+                                    <span>${company.establishedDate}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>注册资本</label>
+                                    <span>${company.registeredCapital}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>法人代表</label>
+                                    <span>${company.legalRepresentative}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>企业类型</label>
+                                    <span>${company.companyType}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>统一社会信用代码</label>
+                                    <span>${company.unifiedSocialCreditCode}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>资质等级</label>
+                                    <span>${company.qualificationLevel}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>员工数量</label>
+                                    <span>${company.employeeCount}</span>
+                                </div>
+                                <div class="info-item full-width">
+                                    <label>经营范围</label>
+                                    <span>${company.businessScope}</span>
+                                </div>
+                                <div class="info-item full-width">
+                                    <label>企业简介</label>
+                                    <span>${company.description}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" id="qualificationPanel">
+                            <div class="qualifications-list">
+                                ${company.qualifications.map(q => `
+                                    <div class="qualification-item">
+                                        <div class="qualification-icon">📜</div>
+                                        <div class="qualification-info">
+                                            <h4>${q.name}</h4>
+                                            <p>证书编号：${q.number}</p>
+                                            <p>发证日期：${q.issueDate}</p>
+                                            <p>有效期至：${q.expiryDate}</p>
+                                        </div>
+                                        <span class="qualification-status ${q.status === '有效' ? 'status-valid' : 'status-invalid'}">${q.status}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" id="casesPanel">
+                            <div class="cases-list">
+                                ${company.cases.map(c => `
+                                    <div class="case-item">
+                                        <div class="case-image">
+                                            <img src="${c.image}" alt="${c.name}">
+                                        </div>
+                                        <div class="case-info">
+                                            <h4>${c.name}</h4>
+                                            <p class="case-location">📍 ${c.location}</p>
+                                            <p class="case-scale">📐 规模：${c.scale}</p>
+                                            <p class="case-period">📅 工期：${c.period}</p>
+                                            <p class="case-description">${c.description}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" id="contactPanel">
+                            <div class="contact-grid">
+                                <div class="contact-card">
+                                    <div class="contact-icon">👤</div>
+                                    <div class="contact-info">
+                                        <label>联系人</label>
+                                        <span>${company.contact.name}</span>
+                                    </div>
+                                </div>
+                                <div class="contact-card">
+                                    <div class="contact-icon">📞</div>
+                                    <div class="contact-info">
+                                        <label>联系电话</label>
+                                        <span>${company.contact.phone}</span>
+                                    </div>
+                                </div>
+                                <div class="contact-card">
+                                    <div class="contact-icon">✉️</div>
+                                    <div class="contact-info">
+                                        <label>电子邮箱</label>
+                                        <span>${company.contact.email}</span>
+                                    </div>
+                                </div>
+                                <div class="contact-card">
+                                    <div class="contact-icon">📍</div>
+                                    <div class="contact-info">
+                                        <label>详细地址</label>
+                                        <span>${company.contact.address}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            setupDetailTabs();
+        }
+
+        function setupDetailTabs() {
+            const tabs = document.querySelectorAll('.detail-tab');
+            const panels = document.querySelectorAll('.tab-panel');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.dataset.tab;
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(targetTab + 'Panel').classList.add('active');
+                });
+            });
+        }
+
+        function toggleFavorite(companyId) {
+            if (!isLoggedIn()) {
+                showNotification('请先登录后再收藏', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+                }, 1000);
+                return;
+            }
+
+            let favorites = JSON.parse(localStorage.getItem('aigys_favorites') || '[]');
+            const index = favorites.indexOf(companyId);
+            
+            if (index > -1) {
+                favorites.splice(index, 1);
+                showNotification('已取消收藏', 'success');
+            } else {
+                favorites.push(companyId);
+                showNotification('收藏成功', 'success');
+            }
+            
+            localStorage.setItem('aigys_favorites', JSON.stringify(favorites));
+            loadCompanyDetail();
+        }
+
+        function checkFavorite(companyId) {
+            const favorites = JSON.parse(localStorage.getItem('aigys_favorites') || '[]');
+            return favorites.includes(companyId);
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'notification notification-' + type;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册 - AIgys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>注册 AIgys</h2>
+                <p>创建您的账户，开始查询建筑供应商</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="phone">手机号注册</button>
+                <button class="auth-tab" data-tab="email">邮箱注册</button>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="tab-content active" id="phoneTab">
+                    <div class="form-group">
+                        <label>手机号</label>
+                        <input type="tel" id="registerPhone" placeholder="请输入手机号" required>
+                    </div>
+                    <div class="form-group">
+                        <label>验证码</label>
+                        <div class="input-with-btn">
+                            <input type="text" id="registerPhoneCode" placeholder="请输入验证码" required>
+                            <button type="button" class="btn btn-outline btn-small" onclick="sendRegisterCode()">获取验证码</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>设置密码</label>
+                        <input type="password" id="registerPhonePassword" placeholder="请输入密码（6-20位）" required>
+                    </div>
+                    <div class="form-group">
+                        <label>确认密码</label>
+                        <input type="password" id="registerPhoneConfirm" placeholder="请再次输入密码" required>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="emailTab">
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input type="email" id="registerEmail" placeholder="请输入邮箱地址" required>
+                    </div>
+                    <div class="form-group">
+                        <label>设置密码</label>
+                        <input type="password" id="registerEmailPassword" placeholder="请输入密码（6-20位）" required>
+                    </div>
+                    <div class="form-group">
+                        <label>确认密码</label>
+                        <input type="password" id="registerEmailConfirm" placeholder="请再次输入密码" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>昵称（选填）</label>
+                    <input type="text" id="registerNickname" placeholder="请输入昵称">
+                </div>
+
+                <div class="form-row">
+                    <label class="checkbox">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>我已阅读并同意<a href="#" class="link">《用户协议》</a>和<a href="#" class="link">《隐私政策》</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">注册</button>
+
+                <div class="auth-footer">
+                    <p>已有账户？<a href="login.html" class="link">立即登录</a></p>
+                </div>
+            </form>
+
+            <div class="demo-hint">
+                <p>注册后即可享受无限次搜索服务</p>
+            </div>
+        </div>
+
+        <div class="auth-back">
+            <a href="index.html">&larr; 返回首页</a>
+        </div>
+    </div>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.dataset.tab;
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(targetTab + 'Tab').classList.add('active');
+                });
+            });
+
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const activeTab = document.querySelector('.auth-tab.active').dataset.tab;
+                let username, password, confirmPassword;
+
+                if (activeTab === 'phone') {
+                    username = document.getElementById('registerPhone').value;
+                    password = document.getElementById('registerPhonePassword').value;
+                    confirmPassword = document.getElementById('registerPhoneConfirm').value;
+                    
+                    const code = document.getElementById('registerPhoneCode').value;
+                    if (code !== '123456') {
+                        showNotification('验证码错误（演示：123456）', 'error');
+                        return;
+                    }
+                } else if (activeTab === 'email') {
+                    username = document.getElementById('registerEmail').value;
+                    password = document.getElementById('registerEmailPassword').value;
+                    confirmPassword = document.getElementById('registerEmailConfirm').value;
+                }
+
+                const nickname = document.getElementById('registerNickname').value;
+                const agreeTerms = document.getElementById('agreeTerms').checked;
+
+                if (!agreeTerms) {
+                    showNotification('请阅读并同意用户协议', 'error');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showNotification('两次输入的密码不一致', 'error');
+                    return;
+                }
+
+                if (password.length < 6 || password.length > 20) {
+                    showNotification('密码长度应为6-20位', 'error');
+                    return;
+                }
+
+                const result = register(username, password, nickname);
+                
+                if (result.success) {
+                    showNotification('注册成功！正在跳转登录...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            });
+        });
+
+        function sendRegisterCode() {
+            const phone = document.getElementById('registerPhone').value;
+            if (!phone) {
+                showNotification('请输入手机号', 'error');
+                return;
+            }
+
+            const btn = event.target;
+            let countdown = 60;
+            
+            btn.disabled = true;
+            btn.textContent = countdown + '秒后重试';
+
+            const timer = setInterval(() => {
+                countdown--;
+                btn.textContent = countdown + '秒后重试';
+                
+                if (countdown <= 0) {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    btn.textContent = '获取验证码';
+                }
+            }, 1000);
+
+            showNotification('验证码已发送（演示：123456）', 'success');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'notification notification-' + type;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

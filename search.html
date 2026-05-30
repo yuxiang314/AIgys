@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>供应商搜索 - AIgys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AIgys<span>建筑供应商查询</span></h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">首页</a>
+                    <a href="search.html" class="active">供应商搜索</a>
+                    <a href="about.html">关于我们</a>
+                    <a href="admin.html">后台管理</a>
+                </nav>
+                <div class="header-auth" id="headerAuth">
+                    <a href="login.html" class="btn btn-text">登录</a>
+                    <a href="register.html" class="btn btn-primary">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="search-page">
+        <div class="container">
+            <div class="search-header">
+                <h2>搜索供应商</h2>
+                <div class="search-box-large">
+                    <input type="text" id="searchInput" placeholder="输入企业名称、关键词搜索..." class="search-input">
+                    <button onclick="performSearch()" class="btn btn-primary">搜索</button>
+                </div>
+            </div>
+
+            <div class="search-layout">
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h4>地区筛选</h4>
+                        <select id="filterRegion" class="filter-select">
+                            <option value="">全部地区</option>
+                            <option value="北京">北京</option>
+                            <option value="上海">上海</option>
+                            <option value="广东">广东</option>
+                            <option value="浙江">浙江</option>
+                            <option value="江苏">江苏</option>
+                            <option value="四川">四川</option>
+                            <option value="湖北">湖北</option>
+                            <option value="陕西">陕西</option>
+                            <option value="山东">山东</option>
+                            <option value="河南">河南</option>
+                            <option value="河北">河北</option>
+                            <option value="湖南">湖南</option>
+                            <option value="福建">福建</option>
+                            <option value="安徽">安徽</option>
+                            <option value="辽宁">辽宁</option>
+                            <option value="重庆">重庆</option>
+                            <option value="天津">天津</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4>行业分类</h4>
+                        <select id="filterCategory" class="filter-select">
+                            <option value="">全部分类</option>
+                            <option value="建材">建材供应商</option>
+                            <option value="劳务">劳务分包</option>
+                            <option value="设备">设备租赁</option>
+                            <option value="设计">设计单位</option>
+                            <option value="施工">施工单位</option>
+                            <option value="监理">监理咨询</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4>资质等级</h4>
+                        <select id="filterQualification" class="filter-select">
+                            <option value="">全部等级</option>
+                            <option value="特级">特级</option>
+                            <option value="一级">一级</option>
+                            <option value="二级">二级</option>
+                            <option value="三级">三级</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4>成立年限</h4>
+                        <select id="filterYear" class="filter-select">
+                            <option value="">全部年限</option>
+                            <option value="1">1年内</option>
+                            <option value="3">1-3年</option>
+                            <option value="5">3-5年</option>
+                            <option value="10">5-10年</option>
+                            <option value="10+">10年以上</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4>注册资本</h4>
+                        <select id="filterCapital" class="filter-select">
+                            <option value="">全部范围</option>
+                            <option value="100">100万以下</option>
+                            <option value="100-500">100-500万</option>
+                            <option value="500-1000">500-1000万</option>
+                            <option value="1000-5000">1000-5000万</option>
+                            <option value="5000">5000万以上</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4>认证状态</h4>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="filterVerified" value="verified">
+                            <span>仅显示已认证企业</span>
+                        </label>
+                    </div>
+
+                    <button onclick="performSearch()" class="btn btn-primary btn-block">应用筛选</button>
+                    <button onclick="clearFilters()" class="btn btn-outline btn-block">清除筛选</button>
+                </aside>
+
+                <div class="results-area">
+                    <div class="results-header">
+                        <div class="results-count">
+                            共找到 <strong id="resultCount">0</strong> 家企业
+                        </div>
+                        <div class="results-sort">
+                            <select id="sortBy" class="filter-select">
+                                <option value="default">默认排序</option>
+                                <option value="credit">信用评分</option>
+                                <option value="capital">注册资本</option>
+                                <option value="year">成立时间</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="results-list" id="resultsList">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div>
+                            <p>正在加载...</p>
+                        </div>
+                    </div>
+
+                    <div class="pagination" id="pagination">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 AIgys. All rights reserved. | <a href="#">隐私政策</a> | <a href="#">服务条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            initializeSearch();
+            
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+
+        function performSearch() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            const params = new URLSearchParams(window.location.search);
+            
+            if (keyword) {
+                params.set('keyword', keyword);
+            }
+            
+            const region = document.getElementById('filterRegion').value;
+            const category = document.getElementById('filterCategory').value;
+            const qualification = document.getElementById('filterQualification').value;
+            const year = document.getElementById('filterYear').value;
+            const capital = document.getElementById('filterCapital').value;
+            const verified = document.getElementById('filterVerified').checked;
+            
+            if (region) params.set('region', region);
+            if (category) params.set('category', category);
+            if (qualification) params.set('qualification', qualification);
+            if (year) params.set('year', year);
+            if (capital) params.set('capital', capital);
+            if (verified) params.set('verified', 'true');
+            
+            const sortBy = document.getElementById('sortBy').value;
+            if (sortBy !== 'default') params.set('sort', sortBy);
+            
+            window.history.pushState({}, '', '?' + params.toString());
+            loadSearchResults();
+        }
+
+        function clearFilters() {
+            document.getElementById('filterRegion').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterQualification').value = '';
+            document.getElementById('filterYear').value = '';
+            document.getElementById('filterCapital').value = '';
+            document.getElementById('filterVerified').checked = false;
+            document.getElementById('sortBy').value = 'default';
+            performSearch();
+        }
+    </script>
+</body>
+</html>

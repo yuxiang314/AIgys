@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - AIgys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header header-admin">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AIgys<span>管理后台</span></h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">返回首页</a>
+                    <a href="admin.html" class="active">管理后台</a>
+                </nav>
+                <div class="header-auth">
+                    <span class="admin-badge">管理员</span>
+                    <span id="adminName">Admin</span>
+                    <a href="index.html" onclick="logout()" class="btn btn-text">退出</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-page">
+        <div class="container">
+            <div class="admin-layout">
+                <aside class="admin-sidebar">
+                    <div class="sidebar-header">
+                        <h3>管理菜单</h3>
+                    </div>
+                    <nav class="admin-nav">
+                        <a href="#dashboard" class="active" data-tab="dashboard">
+                            <span class="nav-icon">📊</span> 数据概览
+                        </a>
+                        <a href="#users" data-tab="users">
+                            <span class="nav-icon">👥</span> 用户管理
+                        </a>
+                        <a href="#companies" data-tab="companies">
+                            <span class="nav-icon">🏢</span> 企业管理
+                        </a>
+                        <a href="#qualifications" data-tab="qualifications">
+                            <span class="nav-icon">📜</span> 资质管理
+                        </a>
+                        <a href="#cases" data-tab="cases">
+                            <span class="nav-icon">📁</span> 案例管理
+                        </a>
+                    </nav>
+                </aside>
+
+                <div class="admin-content">
+                    <div class="admin-panel active" id="dashboardPanel">
+                        <div class="panel-header">
+                            <h2>数据概览</h2>
+                        </div>
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-info">
+                                    <h4>用户总数</h4>
+                                    <p class="stat-number" id="totalUsers">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🏢</div>
+                                <div class="stat-info">
+                                    <h4>企业总数</h4>
+                                    <p class="stat-number" id="totalCompanies">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔍</div>
+                                <div class="stat-info">
+                                    <h4>搜索次数</h4>
+                                    <p class="stat-number" id="totalSearches">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-info">
+                                    <h4>收藏总数</h4>
+                                    <p class="stat-number" id="totalFavorites">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <h3>最近注册用户</h3>
+                                <div class="recent-users" id="recentUsers">
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <h3>企业分类统计</h3>
+                                <div class="category-stats" id="categoryStats">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-panel" id="usersPanel">
+                        <div class="panel-header">
+                            <h2>用户管理</h2>
+                            <button onclick="showAddUser()" class="btn btn-primary">添加用户</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="usersTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>用户名</th>
+                                        <th>昵称</th>
+                                        <th>手机号</th>
+                                        <th>邮箱</th>
+                                        <th>注册时间</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-panel" id="companiesPanel">
+                        <div class="panel-header">
+                            <h2>企业管理</h2>
+                            <button onclick="showAddCompany()" class="btn btn-primary">添加企业</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="companiesTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>企业名称</th>
+                                        <th>行业分类</th>
+                                        <th>地区</th>
+                                        <th>注册资本</th>
+                                        <th>认证状态</th>
+                                        <th>信用评分</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="companiesTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-panel" id="qualificationsPanel">
+                        <div class="panel-header">
+                            <h2>资质管理</h2>
+                            <button onclick="showAddQualification()" class="btn btn-primary">添加资质</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="qualificationsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>资质名称</th>
+                                        <th>所属企业</th>
+                                        <th>证书编号</th>
+                                        <th>发证日期</th>
+                                        <th>有效期至</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="qualificationsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-panel" id="casesPanel">
+                        <div class="panel-header">
+                            <h2>案例管理</h2>
+                            <button onclick="showAddCase()" class="btn btn-primary">添加案例</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="casesTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>案例名称</th>
+                                        <th>所属企业</th>
+                                        <th>地点</th>
+                                        <th>规模</th>
+                                        <th>工期</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="casesTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="userModalTitle">添加用户</h3>
+                <button onclick="closeModal('userModal')" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <input type="hidden" id="userId">
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <input type="text" id="newUsername" placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="password" id="newPassword" placeholder="请输入密码">
+                    </div>
+                    <div class="form-group">
+                        <label>昵称</label>
+                        <input type="text" id="newNickname" placeholder="请输入昵称">
+                    </div>
+                    <div class="form-group">
+                        <label>手机号</label>
+                        <input type="tel" id="newPhone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input type="email" id="newEmail" placeholder="请输入邮箱">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">保存</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="companyModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="companyModalTitle">添加企业</h3>
+                <button onclick="closeModal('companyModal')" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="companyForm">
+                    <input type="hidden" id="companyId">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>企业名称</label>
+                            <input type="text" id="newCompanyName" placeholder="请输入企业名称">
+                        </div>
+                        <div class="form-group">
+                            <label>行业分类</label>
+                            <select id="newCompanyCategory">
+                                <option value="建材">建材供应商</option>
+                                <option value="劳务">劳务分包</option>
+                                <option value="设备">设备租赁</option>
+                                <option value="设计">设计单位</option>
+                                <option value="施工">施工单位</option>
+                                <option value="监理">监理咨询</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>所在地区</label>
+                            <input type="text" id="newCompanyLocation" placeholder="请输入地区">
+                        </div>
+                        <div class="form-group">
+                            <label>注册资本</label>
+                            <input type="text" id="newCompanyCapital" placeholder="如：5000万">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>法人代表</label>
+                        <input type="text" id="newCompanyLegal" placeholder="请输入法人代表">
+                    </div>
+                    <div class="form-group">
+                        <label>企业简介</label>
+                        <textarea id="newCompanyDesc" rows="3" placeholder="请输入企业简介"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">保存</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 AIgys. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupAdminTabs();
+            loadDashboard();
+            loadUsersTable();
+            loadCompaniesTable();
+            loadQualificationsTable();
+            loadCasesTable();
+        });
+
+        function setupAdminTabs() {
+            const navLinks = document.querySelectorAll('.admin-nav a');
+            const panels = document.querySelectorAll('.admin-panel');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetTab = this.dataset.tab;
+                    
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(targetTab + 'Panel').classList.add('active');
+                });
+            });
+
+            document.getElementById('userForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveUser();
+            });
+
+            document.getElementById('companyForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveCompany();
+            });
+        }
+
+        function showAddUser() {
+            document.getElementById('userModalTitle').textContent = '添加用户';
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = '';
+            openModal('userModal');
+        }
+
+        function editUser(id) {
+            const user = mockUsers.find(u => u.id == id);
+            if (!user) return;
+
+            document.getElementById('userModalTitle').textContent = '编辑用户';
+            document.getElementById('userId').value = user.id;
+            document.getElementById('newUsername').value = user.username;
+            document.getElementById('newNickname').value = user.nickname || '';
+            document.getElementById('newPhone').value = user.phone || '';
+            document.getElementById('newEmail').value = user.email || '';
+            document.getElementById('newPassword').value = '';
+
+            openModal('userModal');
+        }
+
+        function deleteUser(id) {
+            if (!confirm('确定要删除该用户吗？')) return;
+
+            const index = mockUsers.findIndex(u => u.id == id);
+            if (index > -1) {
+                mockUsers.splice(index, 1);
+                localStorage.setItem('aigys_users', JSON.stringify(mockUsers));
+                loadUsersTable();
+                showNotification('用户已删除', 'success');
+            }
+        }
+
+        function saveUser() {
+            const id = document.getElementById('userId').value;
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const nickname = document.getElementById('newNickname').value;
+            const phone = document.getElementById('newPhone').value;
+            const email = document.getElementById('newEmail').value;
+
+            if (!username) {
+                showNotification('请输入用户名', 'error');
+                return;
+            }
+
+            if (id) {
+                const user = mockUsers.find(u => u.id == id);
+                if (user) {
+                    user.username = username;
+                    user.nickname = nickname;
+                    user.phone = phone;
+                    user.email = email;
+                    if (password) user.password = password;
+                }
+            } else {
+                if (!password) {
+                    showNotification('请输入密码', 'error');
+                    return;
+                }
+
+                const newUser = {
+                    id: Date.now(),
+                    username: username,
+                    password: password,
+                    nickname: nickname,
+                    phone: phone,
+                    email: email,
+                    createdAt: new Date().toISOString(),
+                    status: 'active'
+                };
+                mockUsers.push(newUser);
+            }
+
+            localStorage.setItem('aigys_users', JSON.stringify(mockUsers));
+            closeModal('userModal');
+            loadUsersTable();
+            showNotification('用户保存成功', 'success');
+        }
+
+        function showAddCompany() {
+            document.getElementById('companyModalTitle').textContent = '添加企业';
+            document.getElementById('companyForm').reset();
+            document.getElementById('companyId').value = '';
+            openModal('companyModal');
+        }
+
+        function saveCompany() {
+            const name = document.getElementById('newCompanyName').value;
+            const category = document.getElementById('newCompanyCategory').value;
+            const location = document.getElementById('newCompanyLocation').value;
+            const capital = document.getElementById('newCompanyCapital').value;
+            const legal = document.getElementById('newCompanyLegal').value;
+            const desc = document.getElementById('newCompanyDesc').value;
+
+            if (!name) {
+                showNotification('请输入企业名称', 'error');
+                return;
+            }
+
+            const newCompany = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                location: location,
+                registeredCapital: capital,
+                legalRepresentative: legal,
+                description: desc,
+                logo: 'images/building-placeholder.svg',
+                verified: false,
+                creditScore: 60,
+                contact: {
+                    name: '待完善',
+                    phone: '待完善',
+                    email: '待完善',
+                    address: '待完善'
+                },
+                qualifications: [],
+                cases: []
+            };
+
+            mockCompanies.push(newCompany);
+            localStorage.setItem('aigys_companies', JSON.stringify(mockCompanies));
+            closeModal('companyModal');
+            loadCompaniesTable();
+            showNotification('企业添加成功', 'success');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'notification notification-' + type;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
